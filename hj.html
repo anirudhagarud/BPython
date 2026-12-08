@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connect with Love 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #fff1f5;
+      color: #4a2c3a;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 5px 20px rgba(231, 84, 128, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #c2185b;
+    }
+
+    .navbar button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background: #e75480;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Pages */
+    .page {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(231, 84, 128, 0.15);
+    }
+
+    .auth-card {
+      max-width: 420px;
+      margin: 60px auto;
+    }
+
+    h1, h2 {
+      color: #c2185b;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 2px solid #ffd1dc;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #e75480;
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 13px;
+      border: none;
+      border-radius: 30px;
+      background: #e75480;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #c2185b;
+    }
+
+    .small-btn {
+      width: auto;
+      padding: 9px 18px;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .link {
+      color: #c2185b;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .error {
+      background: #ffe0ea;
+      color: #a4133c;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 15px;
+      display: none;
+    }
+
+    /* Profiles */
+    .profiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .profile-card {
+      background: white;
+      padding: 22px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(231, 84, 128, 0.15);
+      text-align: center;
+    }
+
+    .avatar {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      background: #ffd1dc;
+      color: #c2185b;
+      font-size: 30px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .gender-tag {
+      display: inline-block;
+      background: #ffe0ea;
+      color: #c2185b;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .proposal-status {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .pending { color: #b45309; }
+    .accepted { color: #c2185b; }
+    .rejected { color: #6b7280; }
+
+    /* Requests */
+    .request-card {
+      border: 2px solid #ffd1dc;
+      border-radius: 15px;
+      padding: 18px;
+      margin-bottom: 15px;
+    }
+
+    /* Celebration */
+    .celebrate-card {
+      text-align: center;
+      max-width: 500px;
+      margin: 80px auto;
+    }
+
+    .big-heart {
+      font-size: 55px;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      z-index: 5;
+      animation: fall 4s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar hidden" id="navbar">
+    <div class="logo">Connect with Love 💖</div>
+    <div>
+      <span id="welcomeUser"></span>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- REGISTER PAGE -->
+  <div class="page" id="registerPage">
+    <div class="card auth-card">
+      <h1>Create Account 💕</h1>
+      <p class="subtitle">Join Connect with Love</p>
+
+      <div class="error" id="registerError"></div>
+
+      <label>Full Name</label>
+      <input type="text" id="regName" placeholder="Enter your name">
+
+      <label>Email</label>
+      <input type="email" id="regEmail" placeholder="Enter your email">
+
+      <label>Gender</label>
+      <select id="regGender">
+        <option value="">Select gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+
+      <label>Password</label>
+      <input type="password" id="regPassword" placeholder="Create password">
+
+      <button class="btn" onclick="register()">Register</button>
+
+      <p>
+        Already have an account?
+        <span class="link" onclick="showLogin()">Login</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- LOGIN PAGE -->
+  <div class="page hidden" id="loginPage">
+    <div class="card auth-card">
+      <h1>Login 💖</h1>
+      <p class="subtitle">Welcome back to Connect with Love</p>
+
+      <div class="error" id="loginError"></div>
+
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="Enter your email">
+
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter your password">
+
+      <button class="btn" onclick="login()">Login</button>
+
+      <p>
+        New user?
+        <span class="link" onclick="showRegister()">Create account</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="page hidden" id="dashboardPage">
+    <div class="card">
+      <h2>Discover People 💘</h2>
+      <p>Send a proposal to someone you like.</p>
+      <div class="profiles" id="profileList"></div>
+    </div>
+
+    <div class="card" style="margin-top:25px;">
+      <h2>Proposals You Received 💌</h2>
+      <div id="receivedRequests"></div>
+    </div>
+
+    <div class="card" style="margin-top:25px;">
+      <h2>Proposals You Sent 📩</h2>
+      <div id="sentRequests"></div>
+    </div>
+  </div>
+
+  <!-- CELEBRATION -->
+  <div class="page hidden" id="celebrationPage">
+    <div class="card celebrate-card">
+      <div class="big-heart">💖🎉💖</div>
+      <h1>It’s a Match!</h1>
+      <p id="matchText"></p>
+      <button class="btn" onclick="backToDashboard()">Back to Dashboard</button>
+    </div>
+  </div>
+
+  <script>
+    let users = JSON.parse(localStorage.getItem("cwl_users")) || [];
+    let proposals = JSON.parse(localStorage.getItem("cwl_proposals")) || [];
+    let currentUser = JSON.parse(localStorage.getItem("cwl_currentUser")) || null;
+
+    function saveData() {
+      localStorage.setItem("cwl_users", JSON.stringify(users));
+      localStorage.setItem("cwl_proposals", JSON.stringify(proposals));
+      localStorage.setItem("cwl_currentUser", JSON.stringify(currentUser));
+    }
+
+    function showError(id, message) {
+      const box = document.getElementById(id);
+      box.innerText = message;
+      box.style.display = "block";
+    }
+
+    function hideError(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function showRegister() {
+      document.getElementById("registerPage").classList.remove("hidden");
+      document.getElementById("loginPage").classList.add("hidden");
+    }
+
+    function showLogin() {
+      document.getElementById("loginPage").classList.remove("hidden");
+      document.getElementById("registerPage").classList.add("hidden");
+    }
+
+    function register() {
+      hideError("registerError");
+
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const gender = document.getElementById("regGender").value;
+      const password = document.getElementById("regPassword").value;
+
+      if (!name || !email || !gender || !password) {
+        showError("registerError", "Please fill all details.");
+        return;
+      }
+
+      if (users.some(user => user.email === email)) {
+        showError("registerError", "This email is already registered.");
+        return;
+      }
+
+      const newUser = {
+        id: Date.now(),
+        name,
+        email,
+        gender,
+        password
+      };
+
+      users.push(newUser);
+      saveData();
+
+      alert("Account created successfully! Please login.");
+      showLogin();
+    }
+
+    function login() {
+      hideError("loginError");
+
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      const user = users.find(
+        u => u.email === email && u.password === password
+      );
+
+      if (!user) {
+        showError("loginError", "Invalid email or password.");
+        return;
+      }
+
+      currentUser = user;
+      saveData();
+
+      openDashboard();
+    }
+
+    function logout() {
+      currentUser = null;
+      saveData();
+
+      document.getElementById("navbar").classList.add("hidden");
+      document.getElementById("dashboardPage").classList.add("hidden");
+      document.getElementById("celebrationPage").classList.add("hidden");
+      showLogin();
+    }
+
+    function openDashboard() {
+      document.getElementById("registerPage").classList.add("hidden");
+      document.getElementById("loginPage").classList.add("hidden");
+      document.getElementById("celebrationPage").classList.add("hidden");
+
+      document.getElementById("navbar").classList.remove("hidden");
+      document.getElementById("dashboardPage").classList.remove("hidden");
+
+      document.getElementById("welcomeUser").innerText =
+        "Hi, " + currentUser.name;
+
+      loadProfiles();
+      loadReceivedRequests();
+      loadSentRequests();
+    }
+
+    function loadProfiles() {
+      const list = document.getElementById("profileList");
+      list.innerHTML = "";
+
+      const otherUsers = users.filter(user => user.id !== currentUser.id);
+
+      if (otherUsers.length === 0) {
+        list.innerHTML = "<p>No other users registered yet.</p>";
+        return;
+      }
+
+      otherUsers.forEach(user => {
+        const proposal = proposals.find(
+          p =>
+            (p.senderId === currentUser.id && p.receiverId === user.id) ||
+            (p.senderId === user.id && p.receiverId === currentUser.id)
+        );
+
+        let statusText = "";
+        let button = "";
+
+        if (proposal) {
+          statusText = `<div class="proposal-status ${proposal.status.toLowerCase()}">
+            ${proposal.status}
+          </div>`;
+        } else {
+          button = `<button class="btn small-btn" onclick="openProposal(${user.id})">
+            Send Proposal 💌
+          </button>`;
+        }
+
+        list.innerHTML += `
+          <div class="profile-card">
+            <div class="avatar">${user.name.charAt(0).toUpperCase()}</div>
+            <h3>${user.name}</h3>
+            <span class="gender-tag">${user.gender}</span>
+            <p>${user.email}</p>
+            ${statusText}
+            ${button}
+          </div>
+        `;
+      });
+    }
+
+    function openProposal(receiverId) {
+      const message = prompt("Write your proposal message:");
+
+      if (!message) return;
+
+      proposals.push({
+        id: Date.now(),
+        senderId: currentUser.id,
+        receiverId: receiverId,
+        message: message,
+        status: "Pending"
+      });
+
+      saveData();
+      loadProfiles();
+      loadSentRequests();
+      alert("Proposal sent successfully!");
+    }
+
+    function loadReceivedRequests() {
+      const box = document.getElementById("receivedRequests");
+      box.innerHTML = "";
+
+      const received = proposals.filter(
+        p => p.receiverId === currentUser.id
+      );
+
+      if (received.length === 0) {
+        box.innerHTML = "<p>No proposals received yet.</p>";
+        return;
+      }
+
+      received.forEach(proposal => {
+        const sender = users.find(u => u.id === proposal.senderId);
+
+        let buttons = "";
+
+        if (proposal.status === "Pending") {
+          buttons = `
+            <button class="btn small-btn" onclick="acceptProposal(${proposal.id})">
+              Accept 💖
+            </button>
+            <button class="btn small-btn" style="background:white;color:#c2185b;border:2px solid #e75480;"
+              onclick="rejectProposal(${proposal.id})">
+              Reject
+            </button>
+          `;
+        }
+
+        box.innerHTML += `
+          <div class="request-card">
+            <strong>${sender.name}</strong> sent you a proposal:
+            <p>“${proposal.message}”</p>
+            <div class="proposal-status ${proposal.status.toLowerCase()}">
+              Status: ${proposal.status}
+            </div>
+            ${buttons}
+          </div>
+        `;
+      });
+    }
+
+    function loadSentRequests() {
+      const box = document.getElementById("sentRequests");
+      box.innerHTML = "";
+
+      const sent = proposals.filter(
+        p => p.senderId === currentUser.id
+      );
+
+      if (sent.length === 0) {
+        box.innerHTML = "<p>You have not sent any proposals yet.</p>";
+        return;
+      }
+
+      sent.forEach(proposal => {
+        const receiver = users.find(u => u.id === proposal.receiverId);
+
+        box.innerHTML += `
+          <div class="request-card">
+            Proposal sent to <strong>${receiver.name}</strong>:
+            <p>“${proposal.message}”</p>
+            <div class="proposal-status ${proposal.status.toLowerCase()}">
+              Status: ${proposal.status}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function acceptProposal(proposalId) {
+      const proposal = proposals.find(p => p.id === proposalId);
+      const sender = users.find(u => u.id === proposal.senderId);
+
+      proposal.status = "Accepted";
+      saveData();
+
+      document.getElementById("matchText").innerHTML =
+        `<strong>${sender.name}</strong> and <strong>${currentUser.name}</strong>
+         are now connected with love.`;
+
+      document.getElementById("dashboardPage").classList.add("hidden");
+      document.getElementById("celebrationPage").classList.remove("hidden");
+
+      createConfetti();
+    }
+
+    function rejectProposal(proposalId) {
+      const proposal = proposals.find(p => p.id === proposalId);
+      proposal.status = "Rejected";
+      saveData();
+
+      loadReceivedRequests();
+      loadProfiles();
+    }
+
+    function backToDashboard() {
+      document.getElementById("celebrationPage").classList.add("hidden");
+      openDashboard();
+    }
+
+    function createConfetti() {
+      const colors = ["#ff4d88", "#e75480", "#ffb3c6", "#c2185b", "#ffd1dc"];
+
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background =
+          colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDuration = 2 + Math.random() * 3 + "s";
+        confetti.style.animationDelay = Math.random() + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 6000);
+      }
+    }
+
+    // Auto-login if user was already logged in
+    if (currentUser) {
+      openDashboard();
+    } else {
+      showRegister();
+    }
+  </script>
+
+</body>
+</html>

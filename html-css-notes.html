@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML and CSS: Basics to Advanced Notes</title>
+
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm;
+    }
+
+    :root {
+      --primary: #2563eb;
+      --secondary: #0f172a;
+      --accent: #eff6ff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --code: #0b1220;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0 auto;
+      max-width: 75%;
+      color: var(--text);
+      background: white;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      font-size: 10.5pt;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--secondary);
+      line-height: 1.2;
+      page-break-after: avoid;
+    }
+
+    h1 {
+      font-size: 30pt;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 20pt;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 6px;
+      margin-top: 28px;
+    }
+
+    h3 {
+      font-size: 14pt;
+      margin-top: 20px;
+    }
+
+    h4 {
+      font-size: 11pt;
+      margin-bottom: 4px;
+    }
+
+    p {
+      margin: 7px 0;
+    }
+
+    ul, ol {
+      padding-left: 24px;
+    }
+
+    li {
+      margin: 4px 0;
+    }
+
+    code {
+      color: #be123c;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+    }
+
+    pre {
+      background: var(--code);
+      color: #e2e8f0;
+      padding: 13px;
+      border-radius: 7px;
+      overflow-wrap: break-word;
+      white-space: pre-wrap;
+      font-size: 8.5pt;
+      line-height: 1.45;
+      page-break-inside: avoid;
+    }
+
+    .cover {
+      min-height: 245mm;
+      max-width: 75%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      page-break-after: always;
+    }
+
+    .cover h1 {
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .cover .subtitle {
+      font-size: 16pt;
+      color: var(--muted);
+    }
+
+    .cover .line {
+      width: 100px;
+      height: 5px;
+      margin: 25px auto;
+      background: var(--primary);
+      border-radius: 5px;
+    }
+
+    .cover .description {
+      max-width: 620px;
+      margin: auto;
+      font-size: 12pt;
+    }
+
+    .toc {
+      background: var(--accent);
+      border-left: 5px solid var(--primary);
+      padding: 15px 22px;
+      page-break-inside: avoid;
+    }
+
+    .note {
+      background: #fefce8;
+      border-left: 4px solid #eab308;
+      padding: 10px 14px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+
+    .tip {
+      background: #ecfdf5;
+      border-left: 4px solid #10b981;
+      padding: 10px 14px;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 12px;
+      page-break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--accent);
+      color: var(--secondary);
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 9pt;
+    }
+
+    .checklist li::marker {
+      color: var(--primary);
+    }
+
+    footer {
+      margin-top: 30px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      color: var(--muted);
+      font-size: 8.5pt;
+      text-align: center;
+    }
+
+    @media print {
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .no-print {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="cover">
+    <h1>HTML and CSS</h1>
+    <div class="subtitle">Basics to Advanced Notes</div>
+    <div class="line"></div>
+    <p class="description">
+      A practical reference guide for creating structured, accessible,
+      responsive, and modern websites.
+    </p>
+    <p class="small">HTML5 • CSS3 • Flexbox • Grid • Responsive Design • Accessibility</p>
+  </section>
+
+  <section>
+    <h2>Contents</h2>
+
+    <div class="toc">
+      <ol>
+        <li>Web Development Fundamentals</li>
+        <li>HTML Document Structure</li>
+        <li>HTML Elements and Attributes</li>
+        <li>Text, Links, Images, and Lists</li>
+        <li>Tables and Forms</li>
+        <li>Semantic HTML and Accessibility</li>
+        <li>CSS Fundamentals</li>
+        <li>Selectors and Specificity</li>
+        <li>Colors, Fonts, and Text Styling</li>
+        <li>The CSS Box Model</li>
+        <li>Display, Positioning, and Overflow</li>
+        <li>Flexbox Layout</li>
+        <li>CSS Grid Layout</li>
+        <li>Responsive Web Design</li>
+        <li>Transitions and Animations</li>
+        <li>Advanced CSS</li>
+        <li>Best Practices and Project Ideas</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. Web Development Fundamentals</h2>
+
+    <p>
+      A website is usually built using three core technologies:
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>HTML</h3>
+        <p>
+          HTML, or HyperText Markup Language, defines the structure and meaning
+          of web content.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>CSS</h3>
+        <p>
+          CSS, or Cascading Style Sheets, controls presentation, layout,
+          colors, spacing, and visual design.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>JavaScript</h3>
+        <p>
+          JavaScript adds behavior, interaction, calculations, and dynamic
+          updates to a web page.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Browser</h3>
+        <p>
+          The browser parses HTML, applies CSS rules, runs JavaScript, and
+          displays the final page.
+        </p>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Key idea:</strong> HTML describes what content is. CSS describes
+      how the content looks. JavaScript describes how the content behaves.
+    </div>
+  </section>
+
+  <section>
+    <h2>2. HTML Document Structure</h2>
+
+    <p>
+      Every modern HTML document should contain a document type declaration,
+      an <code>html</code> element, a <code>head</code>, and a <code>body</code>.
+    </p>
+
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;My Web Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome&lt;/h1&gt;
+  &lt;p&gt;This is my first web page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+    <h3>Important Head Elements</h3>
+
+    <table>
+      <tr>
+        <th>Element</th>
+        <th>Purpose</th>
+      </tr>
+      <tr>
+        <td><code>&lt;title&gt;</code></td>
+        <td>Sets the browser tab title and helps search engines identify the page.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;meta charset&gt;</code></td>
+        <td>Defines the character encoding.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;meta name="viewport"&gt;</code></td>
+        <td>Helps the page display correctly on mobile devices.</td>
+      </tr>
+      <tr>
+        <td><code>&lt;link&gt;</code></td>
+        <td>Loads external stylesheets and other resources.</td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>3. HTML Elements and Attributes</h2>
+
+    <p>
+      HTML elements are written using opening and closing tags. Some elements,
+      such as images and line breaks, are void elements and do not need a
+      closing tag.
+    </p>
+
+<pre>&lt;p&gt;This is a paragraph.&lt;/p&gt;
+&lt;img src="photo.jpg" alt="A mountain landscape"&gt;
+&lt;br&gt;</pre>
+
+    <h3>Attributes</h3>
+
+    <p>
+      Attributes provide additional information about an element. They are
+      written inside the opening tag.
+    </p>
+
+<pre>&lt;a href="https://example.com" target="_blank"&gt;
+  Visit Example
+&lt;/a&gt;
+
+&lt;input type="email" id="email" name="email" required&gt;</pre>
+
+    <h3>Global Attributes</h3>
+
+    <ul>
+      <li><code>id</code> identifies one unique element.</li>
+      <li><code>class</code> groups elements for styling or scripting.</li>
+      <li><code>title</code> provides additional advisory information.</li>
+      <li><code>lang</code> defines the language of the document or element.</li>
+      <li><code>data-*</code> stores custom data on an element.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Text, Links, Images, and Lists</h2>
+
+    <h3>Headings and Paragraphs</h3>
+
+<pre>&lt;h1&gt;Main Page Heading&lt;/h1&gt;
+&lt;h2&gt;Section Heading&lt;/h2&gt;
+&lt;h3&gt;Subsection Heading&lt;/h3&gt;
+
+&lt;p&gt;This is a paragraph of text.&lt;/p&gt;</pre>
+
+    <p>
+      Use headings in logical order. Normally, a page should have one primary
+      <code>h1</code>, followed by <code>h2</code> and <code>h3</code> sections.
+    </p>
+
+    <h3>Links</h3>
+
+<pre>&lt;a href="about.html"&gt;About us&lt;/a&gt;
+&lt;a href="#contact"&gt;Jump to Contact&lt;/a&gt;
+&lt;a href="mailto:hello@example.com"&gt;Send an email&lt;/a&gt;</pre>
+
+    <h3>Images</h3>
+
+<pre>&lt;img
+  src="images/logo.png"
+  alt="Company logo"
+  width="240"
+  height="80"
+&gt;</pre>
+
+    <div class="tip">
+      Always provide useful alternative text with the <code>alt</code> attribute.
+      If an image is purely decorative, use an empty value:
+      <code>alt=""</code>.
+    </div>
+
+    <h3>Lists</h3>
+
+<pre>&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;Plan the page&lt;/li&gt;
+  &lt;li&gt;Write the HTML&lt;/li&gt;
+  &lt;li&gt;Add the CSS&lt;/li&gt;
+&lt;/ol&gt;</pre>
+  </section>
+
+  <section>
+    <h2>5. Tables and Forms</h2>
+
+    <h3>Tables</h3>
+
+<pre>&lt;table&gt;
+  &lt;caption&gt;Course Schedule&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Day&lt;/th&gt;
+      &lt;th&gt;Topic&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Monday&lt;/td&gt;
+      &lt;td&gt;HTML&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+
+    <p>
+      Use tables for tabular data, not for general page layout.
+    </p>
+
+    <h3>Forms</h3>
+
+<pre>&lt;form action="/submit" method="post"&gt;
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input type="text" id="name" name="name" required&gt;
+
+  &lt;label for="message"&gt;Message&lt;/label&gt;
+  &lt;textarea id="message" name="message"&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</pre>
+
+    <h3>Useful Input Types</h3>
+
+    <table>
+      <tr>
+        <th>Type</th>
+        <th>Use</th>
+      </tr>
+      <tr><td><code>text</code></td><td>Short text input.</td></tr>
+      <tr><td><code>email</code></td><td>Email address with browser validation.</td></tr>
+      <tr><td><code>password</code></td><td>Hidden password input.</td></tr>
+      <tr><td><code>number</code></td><td>Numeric input.</td></tr>
+      <tr><td><code>date</code></td><td>Date selection.</td></tr>
+      <tr><td><code>checkbox</code></td><td>Multiple independent choices.</td></tr>
+      <tr><td><code>radio</code></td><td>One choice from a group.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>6. Semantic HTML and Accessibility</h2>
+
+    <p>
+      Semantic HTML uses elements according to their meaning rather than their
+      default appearance. This improves accessibility, maintainability, and
+      search engine understanding.
+    </p>
+
+<pre>&lt;header&gt;
+  &lt;nav&gt;...&lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h1&gt;Article Title&lt;/h1&gt;
+    &lt;p&gt;Article content...&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;aside&gt;Related information&lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;Copyright information&lt;/footer&gt;</pre>
+
+    <h3>Accessibility Checklist</h3>
+
+    <ul class="checklist">
+      <li>Use semantic elements such as <code>nav</code>, <code>main</code>, and <code>button</code>.</li>
+      <li>Associate form controls with visible labels.</li>
+      <li>Provide alternative text for meaningful images.</li>
+      <li>Ensure sufficient color contrast.</li>
+      <li>Use headings in a logical hierarchy.</li>
+      <li>Make interactive controls usable with a keyboard.</li>
+      <li>Do not use color as the only way to communicate information.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>7. CSS Fundamentals</h2>
+
+    <p>
+      CSS rules contain a selector and a declaration block. Each declaration
+      has a property and a value.
+    </p>
+
+<pre>p {
+  color: navy;
+  font-size: 18px;
+}</pre>
+
+    <h3>Ways to Add CSS</h3>
+
+    <table>
+      <tr>
+        <th>Method</th>
+        <th>Example</th>
+        <th>Recommendation</th>
+      </tr>
+      <tr>
+        <td>Inline</td>
+        <td><code>style="color: red"</code></td>
+        <td>Use rarely.</td>
+      </tr>
+      <tr>
+        <td>Internal</td>
+        <td><code>&lt;style&gt;...&lt;/style&gt;</code></td>
+        <td>Useful for one-page prototypes.</td>
+      </tr>
+      <tr>
+        <td>External</td>
+        <td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></td>
+        <td>Best for maintainable projects.</td>
+      </tr>
+    </table>
+
+<pre>&lt;link rel="stylesheet" href="styles.css"&gt;</pre>
+  </section>
+
+  <section>
+    <h2>8. Selectors and Specificity</h2>
+
+<pre>/* Element selector */
+p {
+  color: #334155;
+}
+
+/* Class selector */
+.card {
+  padding: 20px;
+}
+
+/* ID selector */
+#main-title {
+  font-size: 32px;
+}
+
+/* Attribute selector */
+input[type="email"] {
+  border-color: blue;
+}
+
+/* Descendant selector */
+nav a {
+  text-decoration: none;
+}
+
+/* Child selector */
+nav > a {
+  margin-right: 12px;
+}
+
+/* Pseudo-class */
+a:hover {
+  color: crimson;
+}
+
+/* Pseudo-element */
+p::first-letter {
+  font-size: 2em;
+}</pre>
+
+    <h3>Specificity</h3>
+
+    <p>
+      When multiple rules target the same element, the browser resolves
+      conflicts using importance, origin, specificity, and source order.
+    </p>
+
+    <p>
+      In general, IDs are more specific than classes, and classes are more
+      specific than element selectors. Avoid excessive specificity because it
+      makes styles difficult to override.
+    </p>
+
+    <div class="note">
+      Prefer classes for reusable styling. Use IDs mainly for unique page
+      landmarks, anchors, or JavaScript hooks.
+    </div>
+  </section>
+
+  <section>
+    <h2>9. Colors, Fonts, and Text Styling</h2>
+
+<pre>body {
+  color: #1e293b;
+  background-color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+p {
+  text-align: left;
+  text-decoration: none;
+  text-transform: none;
+}</pre>
+
+    <h3>Common CSS Units</h3>
+
+    <table>
+      <tr>
+        <th>Unit</th>
+        <th>Meaning</th>
+      </tr>
+      <tr><td><code>px</code></td><td>Fixed pixels.</td></tr>
+      <tr><td><code>%</code></td><td>Relative to a containing value.</td></tr>
+      <tr><td><code>em</code></td><td>Relative to the current element's font size.</td></tr>
+      <tr><td><code>rem</code></td><td>Relative to the root element's font size.</td></tr>
+      <tr><td><code>vw</code></td><td>Relative to viewport width.</td></tr>
+      <tr><td><code>vh</code></td><td>Relative to viewport height.</td></tr>
+    </table>
+
+    <p>
+      Use <code>rem</code>, percentages, and viewport units when you want
+      layouts to adapt. Use pixels when a fixed measurement is appropriate.
+    </p>
+  </section>
+
+  <section>
+    <h2>10. The CSS Box Model</h2>
+
+    <p>
+      Every visible HTML element is treated as a rectangular box. The box model
+      consists of content, padding, border, and margin.
+    </p>
+
+<pre>* {
+  box-sizing: border-box;
+}
+
+.card {
+  width: 300px;
+  padding: 20px;
+  border: 2px solid #2563eb;
+  margin: 24px;
+}</pre>
+
+    <h3>Box Model Components</h3>
+
+    <ul>
+      <li><strong>Content:</strong> The text, image, or child elements.</li>
+      <li><strong>Padding:</strong> Space between content and border.</li>
+      <li><strong>Border:</strong> The visible edge around the element.</li>
+      <li><strong>Margin:</strong> Space outside the border.</li>
+    </ul>
+
+    <div class="tip">
+      A common project reset is
+      <code>* { box-sizing: border-box; }</code>. It makes declared widths
+      include padding and borders.
+    </div>
+  </section>
+
+  <section>
+    <h2>11. Display, Positioning, and Overflow</h2>
+
+    <h3>Display Values</h3>
+
+    <table>
+      <tr>
+        <th>Value</th>
+        <th>Behavior</th>
+      </tr>
+      <tr><td><code>block</code></td><td>Starts on a new line and can have dimensions.</td></tr>
+      <tr><td><code>inline</code></td><td>Flows with text and ignores some dimensions.</td></tr>
+      <tr><td><code>inline-block</code></td><td>Flows inline but accepts width and height.</td></tr>
+      <tr><td><code>none</code></td><td>Removes the element from layout.</td></tr>
+      <tr><td><code>flex</code></td><td>Creates a Flexbox container.</td></tr>
+      <tr><td><code>grid</code></td><td>Creates a Grid container.</td></tr>
+    </table>
+
+    <h3>Positioning</h3>
+
+<pre>.box {
+  position: relative;
+  top: 10px;
+  left: 20px;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}</pre>
+
+    <p>
+      Absolute positioning is calculated relative to the nearest positioned
+      ancestor. If no such ancestor exists, the initial containing block is
+      used.
+    </p>
+
+    <h3>Overflow</h3>
+
+<pre>.panel {
+  width: 300px;
+  height: 160px;
+  overflow: auto;
+}</pre>
+  </section>
+
+  <section>
+    <h2>12. Flexbox Layout</h2>
+
+    <p>
+      Flexbox is designed primarily for arranging items in one dimension:
+      either a row or a column.
+    </p>
+
+<pre>.container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.item {
+  flex: 1 1 220px;
+}</pre>
+
+    <h3>Important Flexbox Properties</h3>
+
+    <table>
+      <tr>
+        <th>Property</th>
+        <th>Purpose</th>
+      </tr>
+      <tr><td><code>flex-direction</code></td><td>Sets row or column direction.</td></tr>
+      <tr><td><code>justify-content</code></td><td>Aligns items along the main axis.</td></tr>
+      <tr><td><code>align-items</code></td><td>Aligns items along the cross axis.</td></tr>
+      <tr><td><code>gap</code></td><td>Adds consistent space between items.</td></tr>
+      <tr><td><code>flex-wrap</code></td><td>Allows items to move onto new lines.</td></tr>
+      <tr><td><code>flex</code></td><td>Controls growth, shrinkage, and basis.</td></tr>
+    </table>
+
+    <div class="note">
+      Use Flexbox for navigation bars, button groups, card rows, centered
+      content, and other one-dimensional layouts.
+    </div>
+  </section>
+
+  <section>
+    <h2>13. CSS Grid Layout</h2>
+
+    <p>
+      CSS Grid is designed for two-dimensional layouts involving rows and
+      columns.
+    </p>
+
+<pre>.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-areas:
+    "sidebar main";
+  gap: 24px;
+}
+
+.sidebar {
+  grid-area: sidebar;
+}
+
+.main {
+  grid-area: main;
+}</pre>
+
+    <h3>Responsive Grid Example</h3>
+
+<pre>.cards {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}</pre>
+
+    <p>
+      The <code>minmax()</code> function allows grid tracks to shrink to a
+      minimum size while expanding to use available space.
+    </p>
+
+    <h3>Grid Placement</h3>
+
+<pre>.featured {
+  grid-column: span 2;
+}
+
+.hero {
+  grid-row: 1 / 3;
+}</pre>
+  </section>
+
+  <section>
+    <h2>14. Responsive Web Design</h2>
+
+    <p>
+      Responsive design allows a page to adapt to different screen sizes,
+      orientations, and input devices.
+    </p>
+
+<pre>/* Mobile-first base styles */
+.container {
+  width: min(92%, 1100px);
+  margin-inline: auto;
+}
+
+/* Larger screens */
+@media (min-width: 768px) {
+  .navigation {
+    display: flex;
+    gap: 24px;
+  }
+}</pre>
+
+    <h3>Responsive Techniques</h3>
+
+    <ul>
+      <li>Start with a usable mobile layout.</li>
+      <li>Use flexible widths instead of fixed page dimensions.</li>
+      <li>Use Flexbox and Grid for adaptive layouts.</li>
+      <li>Use responsive images with <code>max-width: 100%</code>.</li>
+      <li>Test at several viewport widths.</li>
+      <li>Use relative units where appropriate.</li>
+    </ul>
+
+    <h3>Responsive Images</h3>
+
+<pre>img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}</pre>
+
+    <h3>Fluid Typography</h3>
+
+<pre>h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}</pre>
+  </section>
+
+  <section>
+    <h2>15. Transitions and Animations</h2>
+
+    <h3>Transitions</h3>
+
+<pre>.button {
+  background: #2563eb;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+
+.button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}</pre>
+
+    <h3>Keyframe Animations</h3>
+
+<pre>@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fade-in 500ms ease both;
+}</pre>
+
+    <h3>Respecting Reduced Motion</h3>
+
+<pre>@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}</pre>
+
+    <p>
+      Animate opacity and transforms where possible. Avoid excessive animation,
+      particularly for users who have motion sensitivity.
+    </p>
+  </section>
+
+  <section>
+    <h2>16. Advanced CSS</h2>
+
+    <h3>CSS Variables</h3>
+
+<pre>:root {
+  --primary-color: #2563eb;
+  --surface-color: #ffffff;
+  --text-color: #1e293b;
+  --radius: 8px;
+}
+
+.button {
+  color: white;
+  background: var(--primary-color);
+  border-radius: var(--radius);
+}</pre>
+
+    <h3>Functions</h3>
+
+<pre>.content {
+  width: min(100% - 32px, 1200px);
+}
+
+.heading {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.panel {
+  width: calc(100% - 40px);
+}</pre>
+
+    <h3>Container Queries</h3>
+
+<pre>.card-wrapper {
+  container-type: inline-size;
+}
+
+@container (min-width: 500px) {
+  .card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}</pre>
+
+    <h3>Useful Advanced Features</h3>
+
+    <ul>
+      <li><code>aspect-ratio</code> maintains consistent proportions.</li>
+      <li><code>object-fit</code> controls how images fit their boxes.</li>
+      <li><code>filter</code> applies visual effects.</li>
+      <li><code>backdrop-filter</code> can create frosted-glass effects.</li>
+      <li><code>:is()</code> simplifies groups of selectors.</li>
+      <li><code>:where()</code> creates selectors with zero specificity.</li>
+      <li><code>clamp()</code> creates fluid but bounded values.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>17. Best Practices</h2>
+
+    <h3>HTML Best Practices</h3>
+
+    <ul>
+      <li>Use semantic HTML elements.</li>
+      <li>Keep markup properly nested and indented.</li>
+      <li>Use meaningful class names.</li>
+      <li>Provide labels for form fields.</li>
+      <li>Write useful alternative text.</li>
+      <li>Validate the document and test keyboard navigation.</li>
+    </ul>
+
+    <h3>CSS Best Practices</h3>
+
+    <ul>
+      <li>Use external stylesheets for larger projects.</li>
+      <li>Use classes instead of repeated inline styles.</li>
+      <li>Keep specificity low and predictable.</li>
+      <li>Use custom properties for repeated design values.</li>
+      <li>Prefer <code>gap</code> for layout spacing.</li>
+      <li>Use mobile-first responsive styles.</li>
+      <li>Organize styles by component or purpose.</li>
+      <li>Remove unused CSS before deployment.</li>
+    </ul>
+
+    <h3>Common Mistakes</h3>
+
+    <table>
+      <tr>
+        <th>Mistake</th>
+        <th>Better Approach</th>
+      </tr>
+      <tr>
+        <td>Using tables for page layout.</td>
+        <td>Use CSS Grid or Flexbox.</td>
+      </tr>
+      <tr>
+        <td>Using many <code>div</code> elements without meaning.</td>
+        <td>Use semantic elements where appropriate.</td>
+      </tr>
+      <tr>
+        <td>Adding fixed widths everywhere.</td>
+        <td>Use flexible and responsive dimensions.</td>
+      </tr>
+      <tr>
+        <td>Using <code>!important</code> repeatedly.</td>
+        <td>Improve selector organization and specificity.</td>
+      </tr>
+      <tr>
+        <td>Removing focus outlines.</td>
+        <td>Provide a clear custom focus style.</td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>18. Mini Project: Responsive Profile Card</h2>
+
+    <h3>HTML</h3>
+
+<pre>&lt;article class="profile-card"&gt;
+  &lt;img
+    class="profile-card__image"
+    src="profile.jpg"
+    alt="Portrait of Alex"
+  &gt;
+
+  &lt;div class="profile-card__content"&gt;
+    &lt;p class="profile-card__role"&gt;Frontend Developer&lt;/p&gt;
+    &lt;h2&gt;Alex Morgan&lt;/h2&gt;
+    &lt;p&gt;
+      I create accessible and responsive user interfaces.
+    &lt;/p&gt;
+    &lt;a class="profile-card__link" href="#contact"&gt;
+      Contact me
+    &lt;/a&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</pre>
+
+    <h3>CSS</h3>
+
+<pre>:root {
+  --primary: #2563eb;
+  --text: #1e293b;
+  --surface: #ffffff;
+}
+
+.profile-card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 20px;
+  max-width: 620px;
+  padding: 20px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgb(15 23 42 / 10%);
+}
+
+.profile-card__image {
+  width: 160px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile-card__role {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.profile-card__link {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .profile-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .profile-card__image {
+    margin-inline: auto;
+  }
+}</pre>
+  </section>
+
+  <section>
+    <h2>19. Learning Checklist</h2>
+
+    <ul class="checklist">
+      <li>Create a valid HTML document from memory.</li>
+      <li>Use headings, paragraphs, links, images, and lists correctly.</li>
+      <li>Build accessible forms with labels and validation attributes.</li>
+      <li>Explain the CSS cascade and specificity.</li>
+      <li>Use the box model confidently.</li>
+      <li>Create layouts using Flexbox.</li>
+      <li>Create two-dimensional layouts using Grid.</li>
+      <li>Build mobile-first responsive pages.</li>
+      <li>Use transitions and accessible animations.</li>
+      <li>Organize CSS using variables and reusable classes.</li>
+      <li>Test pages with keyboard navigation and different viewport sizes.</li>
+    </ul>
+
+    <h3>Suggested Practice Projects</h3>
+
+    <ol>
+      <li>Personal profile page.</li>
+      <li>Responsive navigation bar.</li>
+      <li>Product card grid.</li>
+      <li>Accessible registration form.</li>
+      <li>Blog article layout.</li>
+      <li>Responsive dashboard.</li>
+      <li>Portfolio website.</li>
+    </ol>
+  </section>
+
+  <footer>
+    HTML and CSS: Basics to Advanced Notes
+  </footer>
+
+</body>
+</html>

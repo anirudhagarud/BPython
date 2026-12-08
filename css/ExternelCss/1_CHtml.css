@@ -1,0 +1,16 @@
+body{
+    background-color:azure;
+
+}
+
+h1{
+    color:#a52a2a;
+}
+a{
+   padding: 20px;
+}
+.para{
+    color: blueviolet;
+    font-family: serif;
+    font-size: x-large;
+}

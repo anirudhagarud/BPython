@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+</head>
+<body>
+    <form>
+        <label for="name">Name: </label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="city">City: </label>
+        <input type="text" id="city" name="city"><br><br>
+
+        <label for="Age">Age: </label>
+        <input type="number" id = "ag" min = "18" max="30" step ="2"><br><br>
+
+        <label for="State">State: </label>
+        <input type="text"><br><br>
+
+        <label for="Date">Date: </label>
+        <input type="date" id = "dt" required><br><br>
+
+        <label for = "time">Time: </label>
+        <input type="time" id="tm"><br><br>
+
+        <!--radio button-->
+        <label for="">Gender: </label>
+        <input type="radio" id="ml" name="gender" value="male">
+
+        <label for="ml">Male</label>
+        
+        <input type="radio" id="fe" name="gender" value="female">
+        <label for="fe">Female</label><br><br>
+
+        <!--checkbox-->
+        <label for="">Skill: </label>
+        <input type="checkbox" id="py" name="skill" value="python">
+        <label for="py">Python</label>
+
+        <input type="checkbox" id="py"  name="skill" value="java">
+        <label for="jy">Java</label>
+
+        <input type="checkbox" id="sql"  name="skill" value="sql">
+        <label for="sql">SQL</label><br><br>
+
+        <label for="">Resume: </label>
+        <input type="file" name="resume" id="r" accept=".pdf,.txt,.doc"><br><br>
+
+        <label for="">Linkdin: </label>
+        <input type="url" name="" id=""><br><br>
+
+        <label for="">Experience: </label>
+        <input type="range" name="" id="" min="1" max="5"><br><br>
+
+        <label for="">Mobile number: </label>
+        <input type="tel" name="" id="" max="10"><br><br>
+
+        <!--Select-->
+        <label for="co">Select course: </label>
+        <select name="course" id = "co">
+            <option value="">Python</option>
+            <option value="">Sql</option>
+            <option value="">Java</option>
+        </select>
+        
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+    </form>
+</body>
+</html>

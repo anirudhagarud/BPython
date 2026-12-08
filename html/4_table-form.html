@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    .r{
+        color:red;
+        text-align: center;
+        font-family: 'Times New Roman', Times, serif;
+        margin-bottom: 10px;
+        background-color:aquamarine;
+    }   
+    </style>
+
+</head>
+
+<body>
+    <table border="1"
+        style="background-color: lightblue; width: 50%; margin: 20px auto; border-collapse: collapse;box-shadow: 0px 0px 10px rgba(0, 0, 0, 2);">
+        <caption class="r">My Table</caption>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>John</td>
+                <td>30</td>
+                <td>Male</td>
+            </tr>
+            <tr>
+                <td>Jane</td>
+                <td>25</td>
+                <td>Female</td>
+            </tr>
+            <tr>
+                <td>Mike</td>
+                <td>35</td>
+                <td>Male</td>
+            </tr>
+            <tr>
+                <td>Emily</td>
+                <td>28</td>
+                <td>Female</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+
+    <form border="1"
+        style="background-color: white; width: 80%; margin: 50px auto; border-collapse: collapse;border-radius: 10px;box-shadow: 0px 0px 10px rgba(0, 0, 0, 2);">
+        <div style="margin: 20px auto;padding: 20px;width:auto;border-collapse: collapse;box-shadow: 0px 0px 10px rgba(0, 0, 0, 2);">
+            
+            <div>
+                <label>Full Name: </label>
+                <input type="text" placeholder="Enter your full name">
+                <br><br>
+            </div>
+
+            <div>
+                <label>Age: </label>
+                <input type="number" min="18" max="30" step="2">
+                <br><br>
+            </div>
+
+            <div>
+                <label>Gender: </label>
+                <input type="radio" name="gender" value="male">
+                <label>Male</label>
+                <input type="radio" name="gender" value="female">
+                <label>Female</label>
+                <br><br>
+            </div>
+
+            <div>
+                <label>Mobile number: </label>
+                <input type="tel"><br><br>
+            </div>
+
+            <div>
+                <label>Email: </label>
+                <input type="email">
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>
