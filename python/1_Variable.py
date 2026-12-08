@@ -41,12 +41,12 @@
 var = 4
 
 # var = 5.8
-print(type(var))
+# print(type(var))
 
-var = "Python"
+# var = "Python"
 
-print("Python \n Course")
-print("Python \t Course")
+# print("Python \n Course")
+#print("Python \t Course")
 
 # course = "Data analytics"
 # fees = 50000
@@ -59,10 +59,10 @@ print("Python \t Course")
 # #\t is used for tab the space between the words.
 
 
-Product_Name = "Laptop"
-Product_Price = 50000
-Product_Category = "Electronics"
-print("Product_name:",Product_Name,"\n""\t", "Product_Price:",Product_Price,"\n""\t" "Product_Category:",Product_Category)
+# Product_Name = "Laptop"
+# Product_Price = 50000
+# Product_Category = "Electronics"
+# print("Product_name:",Product_Name,"\n""\t", "Product_Price:",Product_Price,"\n""\t" "Product_Category:",Product_Category)
 
 # print()
 
@@ -75,11 +75,11 @@ print("Product_name:",Product_Name,"\n""\t", "Product_Price:",Product_Price,"\n"
 
 # print()
 #f-stirng 
-print(f"Python  {var}")
+# print(f"Python  {var}")
 
-print("Product_name: {} product_Price: {}".format(Product_Price,Product_Name))
-print("Product_name",Product,"Product_Price",Product_Price)
-print(f"Product_name:-{Product_Name} \nproduct_Price:-{Product_Price} \nProduct_Category:-{Product_Category}")      #f-string is used to format the output values in a single line.
+# print("Product_name: {} product_Price: {}".format(Product_Price,Product_Name))
+# print("Product_name",Product,"Product_Price",Product_Price)
+# print(f"Product_name:-{Product_Name} \nproduct_Price:-{Product_Price} \nProduct_Category:-{Product_Category}")      #f-string is used to format the output values in a single line.
 
 # #for loop - is used to iterate a block of code for a fixed number of times.
 # for i in range(1,6):
@@ -99,3 +99,22 @@ print(f"Product_name:-{Product_Name} \nproduct_Price:-{Product_Price} \nProduct_
 #         continue
 #     print(i)
 #     i += 1
+
+#Write code for cal marks
+num = eval(input("Enter the number : "))
+if num>50:
+    print(f"{num} Number is greater then 50")
+elif num>20:
+    print(f"{num} Number is greater then 20")
+elif num>10:
+    print(f"{num} Number is greater then 10")
+else:
+    print(f"{num} Number is greater then 0")
+
+num = eval(input("Enter the number : "))
+if num>50:
+    print(f"{num} greater then 50")
+if num==50:
+    print(f"{num} Equal to 50")
+if num < 50:
+    print(f"{num} is less then 50")
